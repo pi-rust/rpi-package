@@ -2,6 +2,11 @@
 
 每个 `packages/<name>/` 是一个独立发布的 Agent。启动时，当前目录是工作区。宿主从已安装的包读取 extensions、Skills 和常驻指令，会话按包名、版本和工作目录保存。
 
+## 官网收录
+
+给公开仓库加 `rpi-package` topic。默认分支的 `packages/<name>/rpi-package.catalog.json`
+用 `description` 填中文简介、`descriptionEn` 填英文简介，两项都是非空字符串。单包仓库也可以把收录文件放在根目录。`nameEn` 可选。
+
 ## `blogs` 示例包
 
 资源来自相邻 `blogs` 项目的 `36ac7055fd7489db2aae17d1e1fc41ddec51fd54`，用同一套博客写作和验收流程。`review` 是为验证指令接口加的入口，调用原有的写作路由和审稿方法。
