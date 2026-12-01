@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "name": "rpi-devflow",
+  "version": "0.1.0",
+  "agent": {
+    "instructions": [
+      "instructions/SYSTEM.md"
+    ],
+    "tools": [
+      "read",
+      "bash",
+      "edit",
+      "write",
+      "docs",
+      "ask_user",
+      "plan_mode_start",
+      "plan_mode_complete",
+      "delegate_task"
+    ]
+  },
+  "commands": {
+    "om": {
+      "description": "通过对话澄清开发任务，规划、并行执行并验收",
+      "kind": "prompt",
+      "template": "commands/om.md",
+      "args": {
+        "task": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
