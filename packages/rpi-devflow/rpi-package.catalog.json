@@ -1,0 +1,6 @@
+{
+  "name": "rpi-devflow",
+  "nameEn": "rpi DevFlow",
+  "description": "用于协作开发的 Agent 包，先通过对话澄清需求，再规划任务、并行委派并按证据验收。",
+  "descriptionEn": "A collaborative development agent package that clarifies requirements in chat, plans work, delegates in parallel, and verifies the results against acceptance criteria."
+}
