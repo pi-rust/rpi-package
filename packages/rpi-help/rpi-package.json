@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "rpi-help",
+  "version": "0.1.0",
+  "agent": {
+    "instructions": ["instructions/SYSTEM.md"],
+    "tools": ["read", "docs", "bash"]
+  },
+  "commands": {
+    "rpi-help": {
+      "description": "查询 rpi、扩展、Package、Skill、桌面插件和 WorkrPi 的用法与源码",
+      "kind": "prompt",
+      "template": "commands/rpi-help.md",
+      "args": {
+        "question": {"type": "string", "default": ""}
+      }
+    }
+  }
+}

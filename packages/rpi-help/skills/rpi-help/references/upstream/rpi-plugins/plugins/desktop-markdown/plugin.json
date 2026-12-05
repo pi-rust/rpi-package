@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-markdown",
+  "version": "0.2.0",
+  "name": "Markdown 文件",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-markdown-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_markdown.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_markdown.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_markdown.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_markdown.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_markdown.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_markdown.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "Markdown 文件",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "Markdown 文件",
+      "text": "读取项目 Markdown 大纲，创建实际文件并在 WorkrPi 文件面板中继续编辑。\n\n选择输入区「Markdown 文件」填入原生斜杠命令。确认草稿后发送。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "Markdown 文件",
+      "action": {
+        "type": "insertDraft",
+        "text": "/work-markdown show README.md"
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-markdown-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "outline.png",
+        "alt": "项目 README 大纲。 返回文件名、行数和标题。",
+        "steps": [
+          "在项目中创建含两个二级标题的 README.md。",
+          "发送 /work-markdown show README.md。"
+        ],
+        "expect": "返回文件名、行数和标题。"
+      },
+      {
+        "file": "create-file.png",
+        "alt": "创建文件结果。 命令报告 release-notes.md 已创建。",
+        "steps": [
+          "发送 /work-markdown new {\"path\":\"release-notes.md\",\"text\":\"# 发布笔记\"}。"
+        ],
+        "expect": "命令报告 release-notes.md 已创建。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "输入区草稿。 输入框显示 /work-markdown show README.md。",
+        "steps": [
+          "从输入区选择「Markdown 文件」，保留草稿。"
+        ],
+        "expect": "输入框显示 /work-markdown show README.md。"
+      },
+      {
+        "file": "outline-en.png",
+        "alt": "Project README outline. The result shows the filename, line count, and headings.",
+        "steps": [
+          "Create README.md with two level-two headings, then send /work-markdown show README.md.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result shows the filename, line count, and headings."
+      },
+      {
+        "file": "create-file-en.png",
+        "alt": "File creation result. The result reports that release-notes.md was created.",
+        "steps": [
+          "Send /work-markdown new with path release-notes.md and text # 发布笔记.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result reports that release-notes.md was created."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Composer draft. The composer shows /work-markdown show README.md.",
+        "steps": [
+          "Select Markdown Files in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer shows /work-markdown show README.md."
+      }
+    ]
+  }
+}

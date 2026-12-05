@@ -1,0 +1,5 @@
+{
+  "name": "blogs",
+  "description": "用于博客写作、内容规划和审稿的 Agent 集合包，包含写作技能和审稿命令。",
+  "descriptionEn": "An agent package for blog writing, content planning, and review, with writing skills and a review command."
+}

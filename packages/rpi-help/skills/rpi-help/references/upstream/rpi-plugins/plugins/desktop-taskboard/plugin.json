@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-taskboard",
+  "version": "0.2.0",
+  "name": "任务看板",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-taskboard-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_taskboard.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_taskboard.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_taskboard.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_taskboard.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_taskboard.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_taskboard.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "任务看板",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "任务看板",
+      "text": "读取和编辑保存在当前项目内的四列看板。\n\n选择输入区「任务看板」填入原生斜杠命令。确认草稿后发送。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "任务看板",
+      "action": {
+        "type": "insertDraft",
+        "text": "/work-tasks list"
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-taskboard-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "board.png",
+        "alt": "看板与任务卡。 看板显示两张任务，第二张处于进行中。",
+        "steps": [
+          "发送 /work-tasks add 核对发行版本 和 /work-tasks add 检查发行包校验码。",
+          "发送 /work-tasks move 2 doing，再发送 /work-tasks list。"
+        ],
+        "expect": "看板显示两张任务，第二张处于进行中。"
+      },
+      {
+        "file": "add-task.png",
+        "alt": "新建卡片结果。 返回已添加待办 #1 及任务标题。",
+        "steps": [
+          "发送 /work-tasks add 核对发行版本。"
+        ],
+        "expect": "返回已添加待办 #1 及任务标题。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "输入区草稿。 输入框显示 /work-tasks list。",
+        "steps": [
+          "从输入区选择「任务看板」，保留草稿。"
+        ],
+        "expect": "输入框显示 /work-tasks list。"
+      },
+      {
+        "file": "board-en.png",
+        "alt": "Board and task cards. The board shows the four column counts and one row each in To Do and In Progress.",
+        "steps": [
+          "Create two demo tasks, move task 2 to doing, and send /work-tasks list.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The board shows the four column counts and one row each in To Do and In Progress."
+      },
+      {
+        "file": "add-task-en.png",
+        "alt": "New task result. The result shows newly added task #1 and its title.",
+        "steps": [
+          "In an empty board, send /work-tasks add 核对发行版本.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result shows newly added task #1 and its title."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Composer draft. The composer shows /work-tasks list.",
+        "steps": [
+          "Select Task Board in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer shows /work-tasks list."
+      }
+    ]
+  }
+}

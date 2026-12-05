@@ -1,0 +1,89 @@
+{
+  "targets": [
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc"
+  ],
+  "extensions": [
+    {
+      "name": "rpi-ask-user",
+      "version": "0.1.12",
+      "repository": "pi-rust/rpi-extension",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "url": "https://github.com/pi-rust/rpi-extension/releases/download/rpi-ask-user-v0.1.12/rpi-ask-user-0.1.12-aarch64-apple-darwin.tar.gz",
+          "sha256": "d11631fc456c9abf3070c17a1e40901d7ee551fcfca7451e2648564c340ca530",
+          "size": 596888,
+          "format": "tar.gz",
+          "library": {
+            "path": "librpi_ask_user.dylib",
+            "sha256": "99278192b0c5ccc5ebd8d569647063e0e48369ed1a8c4d5c2e3fc7e4516e183d"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "url": "https://github.com/pi-rust/rpi-extension/releases/download/rpi-ask-user-v0.1.12/rpi-ask-user-0.1.12-x86_64-pc-windows-msvc.zip",
+          "sha256": "018b8e2004ba8773853aae22ff904e24f54658ff1ed2b99790ac8ce59c9d73bc",
+          "size": 1440833,
+          "format": "zip",
+          "library": {
+            "path": "rpi_ask_user.dll",
+            "sha256": "9676a8ef33b58605cb95d9dc00c3cf1bea69d0bdf9a886f863c9fe85b646ee6f"
+          }
+        }
+      }
+    },
+    {
+      "name": "rpi-plan-mode",
+      "version": "0.2.5",
+      "repository": "pi-rust/rpi-extension",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "url": "https://github.com/pi-rust/rpi-extension/releases/download/rpi-plan-mode-v0.2.5/rpi-plan-mode-0.2.5-aarch64-apple-darwin.tar.gz",
+          "sha256": "081149dad53d9690584a3d359ba2320d91f865e3ec97c50d9b175915f8768de7",
+          "size": 618852,
+          "format": "tar.gz",
+          "library": {
+            "path": "librpi_plan_mode.dylib",
+            "sha256": "c26dd933aa80ebfe1756ed46260ab2a989f24476a7ad47a4ea826b8ccbca21c6"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "url": "https://github.com/pi-rust/rpi-extension/releases/download/rpi-plan-mode-v0.2.5/rpi-plan-mode-0.2.5-x86_64-pc-windows-msvc.zip",
+          "sha256": "ea0416685e216df43bdd6e53e955231c88045d997057dd43408f5e0a3ca8d875",
+          "size": 1472868,
+          "format": "zip",
+          "library": {
+            "path": "rpi_plan_mode.dll",
+            "sha256": "c6e1d69e8cd1679cac9730206aab61a2b5524a7dfe16f06b92068585c43fd204"
+          }
+        }
+      }
+    },
+    {
+      "name": "rpi-subagents",
+      "version": "0.1.20",
+      "repository": "pi-rust/rpi-extension",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "url": "https://github.com/pi-rust/rpi-extension/releases/download/rpi-subagents-v0.1.20/rpi-subagents-0.1.20-aarch64-apple-darwin.tar.gz",
+          "sha256": "5ffb374abd8490da8385b96b412a45000e3a09e1b1f259f1e75265b5d5283abd",
+          "size": 597956,
+          "format": "tar.gz",
+          "library": {
+            "path": "librpi_subagents.dylib",
+            "sha256": "32f2a9e4331f52f27be10b0e2d8049de2ab85f24db4f5338484b47f3bbab34cc"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "url": "https://github.com/pi-rust/rpi-extension/releases/download/rpi-subagents-v0.1.20/rpi-subagents-0.1.20-x86_64-pc-windows-msvc.zip",
+          "sha256": "4f7591385c0ce5893738f6a4be9d91a8e407ed7ffb22db525535e6b1b5565e8b",
+          "size": 1435533,
+          "format": "zip",
+          "library": {
+            "path": "rpi_subagents.dll",
+            "sha256": "0a296d2159e0ed9c19f789ddc1146bec7a6fb74e7a6decf37fc1828bf5e3229b"
+          }
+        }
+      }
+    }
+  ]
+}

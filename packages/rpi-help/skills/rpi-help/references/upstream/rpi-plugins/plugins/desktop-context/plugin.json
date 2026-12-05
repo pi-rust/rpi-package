@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-context",
+  "version": "0.1.0",
+  "name": "上下文用量",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "open-panel",
+      "slot": "sidebar.entries",
+      "scope": "session",
+      "title": "上下文用量",
+      "action": {
+        "type": "openPanel",
+        "target": "main-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "main-panel",
+      "slot": "inspector.tabs",
+      "scope": "session",
+      "title": "上下文用量",
+      "text": "在输入区页脚和右侧页签显示会话当前上下文占用。",
+      "metric": "contextPercent"
+    },
+    {
+      "type": "ui",
+      "id": "open-settings",
+      "slot": "settings.menu.items",
+      "scope": "device",
+      "title": "上下文用量",
+      "action": {
+        "type": "openSettings",
+        "target": "display-settings"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "display-settings",
+      "slot": "settings.sections",
+      "scope": "device",
+      "title": "上下文用量",
+      "fields": [
+        {
+          "type": "toggle",
+          "id": "show-footer",
+          "label": "在输入区页脚显示",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "ui",
+      "id": "context-footer",
+      "slot": "composer.footer.items",
+      "scope": "session",
+      "title": "上下文",
+      "metric": "contextPercent",
+      "when": {
+        "section": "display-settings",
+        "field": "show-footer",
+        "equals": true
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "创建并打开演示会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "context-meter.png",
+        "alt": "面板与页脚实拍。 右侧页签和页脚均显示当前非零百分比。",
+        "steps": [
+          "打开上下文用量面板，完成一轮演示对话。"
+        ],
+        "expect": "右侧页签和页脚均显示当前非零百分比。"
+      },
+      {
+        "file": "sidebar.png",
+        "alt": "侧栏入口与页签。 左侧入口和右侧上下文用量页签可见。",
+        "steps": [
+          "展开项目导航，点击「上下文用量」。"
+        ],
+        "expect": "左侧入口和右侧上下文用量页签可见。"
+      },
+      {
+        "file": "conversation-footer.png",
+        "alt": "输入区页脚。 页脚显示上下文用量与会话指标。",
+        "steps": [
+          "在同一会话发送第二条演示消息。",
+          "检查输入区页脚。"
+        ],
+        "expect": "页脚显示上下文用量与会话指标。"
+      },
+      {
+        "file": "context-meter-en.png",
+        "alt": "Inspector and footer. The inspector and composer footer show the same nonzero percentage.",
+        "steps": [
+          "Open the Context Usage inspector and complete an exchange with a model that exposes context usage.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The inspector and composer footer show the same nonzero percentage."
+      },
+      {
+        "file": "sidebar-en.png",
+        "alt": "Sidebar and inspector. The sidebar entry and inspector tab are both visible.",
+        "steps": [
+          "Select Context Usage in the sidebar of the demo session.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The sidebar entry and inspector tab are both visible."
+      },
+      {
+        "file": "conversation-footer-en.png",
+        "alt": "Composer footer. The composer footer shows the context percentage and session metrics.",
+        "steps": [
+          "Send a second message and inspect the composer footer.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer footer shows the context percentage and session metrics."
+      }
+    ]
+  }
+}

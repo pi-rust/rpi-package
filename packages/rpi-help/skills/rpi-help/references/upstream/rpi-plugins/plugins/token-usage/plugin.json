@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "id": "token-usage",
+  "version": "1.0.2",
+  "name": "Token 用量",
+  "engines": { "work": ">=0.1.39, <0.2.0" },
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "usage-entry",
+      "slot": "sidebar.entries",
+      "scope": "device",
+      "title": "Token 用量",
+      "action": { "type": "openPanel", "target": "usage" }
+    },
+    {
+      "type": "ui",
+      "id": "usage",
+      "slot": "inspector.tabs",
+      "scope": "device",
+      "title": "Token 用量",
+      "text": "查看已连接节点的历史 Token 用量。需要支持交互面板的 WorkrPi，并授权读取用量。"
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或兼容版本中导入当前 Token 用量 TAR，授予 desktop.usageNodes 和 desktop.queryUsage。",
+      "连接只含公开演示会话记录的本机节点。让近 7 天涵盖 demo / Atlas、demo / Cedar、demo / Nova，近 30 天含一条 demo-review-02 会话。",
+      "从左侧栏打开「Token 用量」，等待节点历史查询结束。以下英文宣传图保留实拍界面，采用英文标题与标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "token-overview.png",
+        "alt": "Token 用量面板显示近七天的每日趋势、构成、缓存命中率和费用",
+        "steps": ["切换为浅色外观，保持全部节点和全部模型，选择「7 天」。", "点击「加载趋势」，待逐日查询完成后采集用量面板。"],
+        "expect": "四项汇总指标、七天趋势、Token 构成、模型用量和会话用量同时可见。"
+      },
+      {
+        "file": "token-session.png",
+        "alt": "展开 demo-analytics-01，查看单条会话的输入、输出、缓存、请求和费用",
+        "steps": ["保持「7 天」，切换为深色外观。", "在会话用量中展开 demo-analytics-01，采集展开后的会话卡片。"],
+        "expect": "会话卡片显示模型、Token 总量、未缓存输入、缓存读取、输出、请求次数和记录费用。"
+      },
+      {
+        "file": "token-filter.png",
+        "alt": "选择 demo / Cedar 和 30 天后，汇总、模型和会话列表显示匹配记录",
+        "steps": ["切换为浅色外观，选择「30 天」和「demo / Cedar」。", "查询结束后，采集筛选栏、用量汇总和匹配结果。"],
+        "expect": "可以看到已选模型和日期范围，模型列表只显示 demo / Cedar，会话列表显示 demo-review-02。"
+      },
+      {
+        "file": "token-overview-en.png",
+        "alt": "Seven days of token trends, token mix, cache hits, and cost in the WorkrPi dashboard",
+        "steps": ["Reproduce the light-mode seven-day dashboard with all nodes and models selected.", "Load trends, then lay out the captured dashboard with the English title and labels."],
+        "expect": "The dashboard shows summary metrics, daily trends, token mix, models, and sessions."
+      },
+      {
+        "file": "token-session-en.png",
+        "alt": "Token, cache, request, and cost breakdown for demo-analytics-01",
+        "steps": ["Use dark appearance and expand demo-analytics-01 in the seven-day view.", "Lay out the captured session card with the English title and labels."],
+        "expect": "The expanded session shows the model, input, output, cache reads, requests, and cost."
+      },
+      {
+        "file": "token-filter-en.png",
+        "alt": "The dashboard filters usage to demo / Cedar over the last 30 days",
+        "steps": ["In light appearance, select demo / Cedar and 30 days.", "Lay out the captured filters, totals, and matching rows with the English title and labels."],
+        "expect": "The selected filters and the demo-review-02 session are visible alongside matching totals."
+      }
+    ]
+  }
+}

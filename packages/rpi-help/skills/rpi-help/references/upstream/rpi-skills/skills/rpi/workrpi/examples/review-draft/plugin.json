@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "id": "review-draft",
+  "version": "0.1.0",
+  "name": "Review Draft",
+  "engines": { "work": ">=0.1.37, <0.2.0" },
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "draft-review",
+      "slot": "composer.actions",
+      "title": "起草评审请求",
+      "scope": "project",
+      "action": {
+        "type": "insertDraft",
+        "text": "请评审当前改动，指出可复现的问题和缺少的回归检查。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "id": "agent-group-chat",
+  "version": "0.3.2",
+  "name": "Agent 群聊",
+  "nameEn": "Agent Group Chat",
+  "descriptionZh": "在 WorkrPi 中组织多个 Agent 一起讨论，设置成员的角色和模型，或接入 rpi-mess 共享房间。",
+  "descriptionEn": "Run multi-agent discussions in WorkrPi, configure member roles and models, or connect to shared rpi-mess rooms.",
+  "engines": {
+    "work": ">=0.1.38, <0.2.0"
+  },
+  "dependencies": [
+    {
+      "kind": "extension",
+      "name": "rpi-mess",
+      "version": ">=0.1.1, <0.2.0"
+    }
+  ],
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "agent-group-chat-extension-0-3-2",
+      "version": "0.3.2",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libagent_group_chat.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libagent_group_chat.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libagent_group_chat.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libagent_group_chat.so",
+          "windows-aarch64": "resources/native/windows-aarch64/agent_group_chat.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/agent_group_chat.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "group-sidebar",
+      "slot": "sidebar.entries",
+      "scope": "session",
+      "title": "Agent 群聊",
+      "action": {
+        "type": "openPanel",
+        "target": "group-info"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "group-info",
+      "slot": "inspector.tabs",
+      "scope": "session",
+      "title": "本地讨论群",
+      "text": "默认成员\n\n🟦 @planner　规划\n梳理目标，提出方案。\n\n🟧 @critic　评议\n检验假设，指出取舍。\n\n🟩 @practitioner　执行\n把讨论转为下一步行动。\n\n在输入区点「成员设置」修改一位成员的资料、模型和资源。点「拉群」选 2 至 6 位成员创建新群。用 /agent-group-chat-members 查询当前分支的名单。"
+    },
+    {
+      "type": "ui",
+      "id": "group-member-settings",
+      "slot": "composer.actions",
+      "scope": "session",
+      "title": "成员设置",
+      "action": {
+        "type": "insertDraft",
+        "text": "设置本地群聊中的一位成员。先读取该成员的当前资料，只改我填写的项目，并保留其他设置。缺少成员账号时请先问我。\n成员 @账号：\n显示名、头像、角色：\n模型、提供商、推理级别：\n常驻提示词：\nPackage、Skill、扩展和工具："
+      }
+    },
+    {
+      "type": "ui",
+      "id": "group-create",
+      "slot": "composer.actions",
+      "scope": "session",
+      "title": "拉群",
+      "action": {
+        "type": "insertDraft",
+        "text": "在当前会话分支创建一个新的本地讨论群，只建群并显示成员名单。把下方填写的 2 至 6 位成员按顺序传给 agent_group_chat 的 createRoom 操作。已有账号沿用其资料与配置，新账号需要角色。名单不完整时请先问我。\n成员 @账号（2 至 6 位）：\n新成员角色（如有）："
+      }
+    },
+    {
+      "type": "promptTemplate",
+      "id": "create-room",
+      "command": "agent-group-chat-create",
+      "label": "拉群",
+      "text": "在当前会话分支创建一个新的本地讨论群，只建群并显示成员名单。把下方填写的 2 至 6 位成员按顺序传给 agent_group_chat 的 createRoom 操作。已有账号沿用其资料与配置，新账号需要角色。名单不完整时请先问我。\n成员 @账号（2 至 6 位）：\n新成员角色（如有）："
+    },
+    {
+      "type": "promptTemplate",
+      "id": "members",
+      "command": "agent-group-chat-members",
+      "label": "查看当前群成员",
+      "text": "查看本地讨论群的当前群成员。调用 agent_group_chat，参数仅为 {\"action\":\"members\"}，显示成员和角色。"
+    },
+    {
+      "id": "edit-profile",
+      "type": "promptTemplate",
+      "command": "agent-group-chat-profile",
+      "label": "修改本地群成员资料",
+      "text": "修改本地群成员资料。\n成员 @账号：\n想改的显示名、头像或角色："
+    },
+    {
+      "id": "edit-runtime",
+      "type": "promptTemplate",
+      "command": "agent-group-chat-runtime",
+      "label": "配置群成员的模型和资源",
+      "text": "配置本地群成员的运行环境。先查询该成员当前资料，只修改我填写的项目。\n成员 @账号：\n模型与提供商：\n推理级别：\n提示词：\nPackage、技能、扩展和可用工具："
+    },
+    {
+      "id": "compose",
+      "type": "promptTemplate",
+      "command": "agent-group-chat",
+      "label": "发消息给 Agent 群聊",
+      "text": "发送给 Agent 群聊\n"
+    },
+    {
+      "id": "room-read",
+      "type": "promptTemplate",
+      "command": "agent-group-chat-room",
+      "label": "读取共享群聊",
+      "text": "用 agent_group_chat_room 读取共享群聊，使用 view=chat 展示发言人和消息。\n房间 UUID："
+    },
+    {
+      "id": "room-send",
+      "type": "promptTemplate",
+      "command": "agent-group-chat-send",
+      "label": "发消息到共享群聊",
+      "text": "用 agent_group_chat_room 向共享群聊发送下方消息，使用 view=chat 展示发送回执。\n房间 UUID：\n消息："
+    },
+    {
+      "id": "usage",
+      "type": "settingsPanel",
+      "title": "Agent 群聊",
+      "fields": [
+        {
+          "label": "启用",
+          "text": "导入前在本机全局资源目录注册 rpi-mess 0.1.1 或兼容版本。在项目会话配置中启用 agent-group-chat-extension-0-3-2 和 rpi-mess，然后打开会话。"
+        },
+        {
+          "label": "本地讨论",
+          "text": "在输入区用「拉群」选择成员，用「成员设置」修改资料和配置。选择 /agent-group-chat 发送消息，或在消息开头用 @账号点名。"
+        },
+        {
+          "label": "共享房间",
+          "text": "先用 Agent 邀请加入 Mess 房间。选择 /agent-group-chat-room 查看消息，或选择 /agent-group-chat-send 并填写房间 UUID 和消息后发送。"
+        }
+      ]
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在支持 v2 插件清单的隔离 WorkrPi 中连接 rpi 0.36.0 或兼容版本的本机节点。注册 rpi-mess 全局依赖后导入 Agent 群聊 TAR。",
+      "创建仅含公开演示数据的本地项目「群聊演示」，在项目的会话资源配置中启用当前版本的 Agent 群聊扩展。",
+      "为演示项目选择可调用工具的模型，并用该资源配置打开一个新会话。采集时使用浅色主题和本机演示模型，模型把群聊工具返回的成员发言呈现在会话正文。"
+    ],
+    "screenshots": [
+      {
+        "file": "group-replies.png",
+        "alt": "WorkrPi 会话展示 Agent 群聊三位成员对社区读书会的建议",
+        "steps": [
+          "在会话输入框选择 /agent-group-chat。",
+          "输入「帮我们策划一场 45 分钟的社区读书会，计划吸引 8 至 12 人参加。每个成员用一两句给出建议。」并发送。",
+          "等待群聊完成，将会话滚动到三位成员的回复均可见的位置。"
+        ],
+        "expect": "会话正文同时显示 @planner、@critic 和 @practitioner 的发言，发言内容与读书会有关。"
+      },
+      {
+        "file": "slash-menu.png",
+        "alt": "WorkrPi 会话的斜杠菜单列出发消息给 Agent 群聊",
+        "steps": [
+          "在空会话的输入框输入 /agent-group-chat。",
+          "保持菜单打开，暂不选择菜单项。"
+        ],
+        "expect": "会话输入框的斜杠菜单中显示「发消息给 Agent 群聊」。"
+      },
+      {
+        "file": "mention-reply.png",
+        "alt": "用户点名 critic 后，群聊只显示该成员的回复",
+        "steps": [
+          "在读书会讨论后的同一会话再次选择 /agent-group-chat。若从空会话开始，先按首张图的步骤完成一轮讨论。",
+          "输入「@critic 如果报名人数不足 8 人，你建议怎么调整？」并发送。",
+          "等待回复结束，将会话滚动到追问和本轮回复同时可见的位置。"
+        ],
+        "expect": "会话显示带 @critic 的追问，本轮发言只有 @critic，回复承接上轮的读书会主题并说明小人数时的调整方式。"
+      },
+      {
+        "file": "custom-profile-mention.png",
+        "alt": "WorkrPi 会话展示三个自定义头像和昵称，改名为梨子的成员单独回复点名",
+        "steps": [
+          "创建本地讨论群，为 @planner 设置显示名林青、头像 📚，为 @critic 设置显示名小梨、头像 🍐，为 @practitioner 设置显示名阿柚、头像 🎙️，讨论一场 45 分钟的社区读书会。",
+          "用 /agent-group-chat-profile 把 @critic 的显示名改为梨子，头像换成 👩🏽‍💻，角色改为评估报名和无障碍需求。",
+          "发送「@critic 如果报名人数不足 8 人，你建议怎么调整？」。关闭启动更新日志，将会话滚动到追问、成员名单和回复同屏。"
+        ],
+        "expect": "本轮名单显示三人的头像和昵称，只有 👩🏽‍💻 梨子 · @critic 参与讨论。点名和回复完整可见。"
+      }
+    ]
+  }
+}
