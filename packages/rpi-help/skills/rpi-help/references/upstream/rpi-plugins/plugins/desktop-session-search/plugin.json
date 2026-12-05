@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-session-search",
+  "version": "0.2.0",
+  "name": "会话搜索",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-session-search-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_session_search.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_session_search.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_session_search.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_session_search.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_session_search.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_session_search.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "会话搜索",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "会话搜索",
+      "text": "直接搜索当前会话主分支的保存消息，显示匹配条数和片段。\n\n选择输入区「会话搜索」填入原生斜杠命令。确认草稿后发送。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "会话搜索",
+      "action": {
+        "type": "insertDraft",
+        "text": "/work-search "
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-session-search-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "search-results.png",
+        "alt": "会话搜索结果。 返回两条匹配及用户、助手的对应消息片段。",
+        "steps": [
+          "在演示会话中完成包含「发布」的交流。",
+          "发送 /work-search 发布。"
+        ],
+        "expect": "返回两条匹配及用户、助手的对应消息片段。"
+      },
+      {
+        "file": "narrow-search.png",
+        "alt": "关键词进一步筛选。 返回一条匹配，片段包含校验码。",
+        "steps": [
+          "准备含「校验码」的助手回复。",
+          "发送 /work-search 校验码。"
+        ],
+        "expect": "返回一条匹配，片段包含校验码。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "搜索草稿。 输入框显示 /work-search。",
+        "steps": [
+          "从输入区选择「会话搜索」，保留草稿。"
+        ],
+        "expect": "输入框显示 /work-search。"
+      },
+      {
+        "file": "search-results-en.png",
+        "alt": "Session search results. The result contains two hits and excerpts from the user and assistant messages.",
+        "steps": [
+          "Have an exchange that uses the keyword 发布. Send /work-search 发布.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result contains two hits and excerpts from the user and assistant messages."
+      },
+      {
+        "file": "narrow-search-en.png",
+        "alt": "Refined search result. The result contains one hit with the requested keyword.",
+        "steps": [
+          "Include 校验码 in the assistant reply, then send /work-search 校验码.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result contains one hit with the requested keyword."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Search command draft. The composer shows /work-search.",
+        "steps": [
+          "Select Session Search in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer shows /work-search."
+      }
+    ]
+  }
+}

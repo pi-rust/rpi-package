@@ -7,6 +7,32 @@
 给公开仓库加 `rpi-package` topic。默认分支的 `packages/<name>/rpi-package.catalog.json`
 用 `description` 填中文简介、`descriptionEn` 填英文简介，两项都是非空字符串。单包仓库也可以把收录文件放在根目录。`nameEn` 可选。
 
+## `rpi-help` 生态帮助助手
+
+`rpi-help` 回答 rpi CLI 和 SDK、原生扩展、Agent Package、Skill、WorkrPi 桌面和移动端、节点及桌面插件的使用、开发、发布与排障问题。包内保存官方文档、技能资料、工具目录、插件清单和指向固定提交的源码索引。运行使用宿主的 `read`、`docs` 和 `bash`，发行包为通用 ZIP。 [源码与资料索引](packages/rpi-help/skills/rpi-help/references/SOURCES.md)
+
+使用支持 Agent Package 的 rpi 宿主安装本地源码并启动，安装命令在仓库根目录执行。启动时切换到实际要查看的工作区。
+
+```sh
+rpi package install rpi-help --path "$PWD/packages/rpi-help" --scope global --version 0.1.0
+rpi run package rpi-help
+```
+
+`rpi run package` 提供 JSONL RPC。客户端可以通过聊天提问，或调用 `/rpi-help {"question":"WorkrPi 在哪里管理桌面插件？"}`。用仓库内的终端 RPC 客户端体验命令时，在当前工作区执行以下命令。将 `rpi` 指向实际使用的二进制。
+
+```sh
+python3 scripts/package_command.py --rpi "$(command -v rpi)" rpi-help rpi-help \
+  --args '{"question":"如何检查一个扩展已被会话加载？"}'
+```
+
+按现有流程构建 `release.json` 和通用 ZIP。`rpi-help-v0.1.0` tag 触发公开发布，发布后可按包名安装。
+
+```sh
+python3 scripts/build_package.py rpi-help --out dist/rpi-help
+```
+
+维护资料时先更新上游 checkout 的 `origin/main`，再运行 `python3 scripts/sync_help_reference.py --workspace /path/to/rpi-projects`。脚本读取 Git 对象，更新包内 `references/upstream` 及各仓库索引。构建直接使用仓库中已保存的快照。
+
 ## `rpi-devflow` 开发工作流
 
 工作流参考 OpenMatrix 的交互问答、任务依赖和验收阶段。安装后，在加载了包资源的会话里通过聊天描述开发任务。 [OpenMatrix](https://www.npmjs.com/package/openmatrix)

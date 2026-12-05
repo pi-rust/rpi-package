@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "example.review-workbench",
+  "version": "1.0.0",
+  "name": "评审工作台",
+  "engines": { "work": ">=0.1.34" },
+  "resources": [
+    {
+      "kind": "package",
+      "name": "plugin-review-kit",
+      "version": "1.0.0",
+      "source": { "type": "bundled", "path": "resources/review-kit" }
+    },
+    {
+      "kind": "skill",
+      "name": "plugin-review-checklist",
+      "version": "1.0.0",
+      "source": { "type": "bundled", "path": "resources/review-checklist" }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "review-plan",
+      "type": "promptTemplate",
+      "command": "plan-review",
+      "label": "拟定评审清单",
+      "text": "请根据当前改动列出评审清单，包含预期行为、边界条件和回归测试。"
+    },
+    {
+      "id": "usage",
+      "type": "settingsPanel",
+      "title": "如何使用评审工作台",
+      "fields": [
+        { "label": "使用模板", "text": "在输入框键入 /plan-review，再选择模板。" },
+        { "label": "配置会话", "text": "在资源配置中选择 plugin-review-kit 或 plugin-review-checklist。" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "review-workbench",
+  "version": "0.1.2",
+  "name": "评审工作台",
+  "engines": { "work": ">=0.1.38, <0.2.0" },
+  "resources": [
+    {
+      "kind": "package",
+      "name": "review-workbench-kit",
+      "version": "0.1.0",
+      "source": { "type": "bundled", "path": "resources/review-kit" }
+    },
+    {
+      "kind": "skill",
+      "name": "review-workbench-checklist",
+      "version": "0.1.0",
+      "source": { "type": "bundled", "path": "resources/review-checklist" }
+    },
+    {
+      "kind": "extension",
+      "name": "review-workbench-extension-0-1-2",
+      "version": "0.1.2",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libreview_extension.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libreview_extension.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libreview_extension.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libreview_extension.so",
+          "windows-aarch64": "resources/native/windows-aarch64/review_extension.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/review_extension.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "review-plan",
+      "type": "promptTemplate",
+      "command": "review-plan",
+      "label": "拟定评审计划",
+      "text": "请根据当前改动列出评审计划，包含预期行为、边界条件和回归测试。"
+    },
+    {
+      "id": "usage",
+      "type": "settingsPanel",
+      "title": "使用评审工作台",
+      "fields": [
+        { "label": "桌面模板", "text": "在输入框选择 /review-plan，把评审计划填入草稿。" },
+        { "label": "原生资源", "text": "在本机资源配置中选择评审 Package、Skill 和扩展。扩展在会话中加载后，可运行 /review-checklist。" }
+      ]
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在兼容版 WorkrPi 的隔离测试环境中导入当前插件 TAR。",
+      "打开名为 screenshot-demo 的本地演示项目，在会话资源配置中启用 review-workbench-extension-0-1-2，然后新建一个会话。",
+      "英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "review-checklist.png",
+        "alt": "原生代码评审清单。 输入区显示评审清单和四项完整检查内容。",
+        "steps": [
+          "启用评审扩展，在演示会话运行 /review-checklist。"
+        ],
+        "expect": "输入区显示评审清单和四项完整检查内容。"
+      },
+      {
+        "file": "review-draft.png",
+        "alt": "评审计划草稿。 输入框显示含预期行为、边界条件及回归测试的草稿。",
+        "steps": [
+          "输入 /review-plan，选择「拟定评审计划」，保留草稿。"
+        ],
+        "expect": "输入框显示含预期行为、边界条件及回归测试的草稿。"
+      },
+      {
+        "file": "review-menu.png",
+        "alt": "评审模板入口。 菜单可见「拟定评审计划」，草稿显示 /review-plan。",
+        "steps": [
+          "输入 /review-plan 并保持斜杠菜单开启。"
+        ],
+        "expect": "菜单可见「拟定评审计划」，草稿显示 /review-plan。"
+      },
+      {
+        "file": "review-checklist-en.png",
+        "alt": "Native code review checklist. The composer notice shows the title and four complete checklist items.",
+        "steps": [
+          "In a session with the review extension loaded, run /review-checklist.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer notice shows the title and four complete checklist items."
+      },
+      {
+        "file": "review-draft-en.png",
+        "alt": "Review plan draft. The draft asks for expected behavior, edge cases, and regression tests.",
+        "steps": [
+          "Select Draft Review Plan from /review-plan and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The draft asks for expected behavior, edge cases, and regression tests."
+      },
+      {
+        "file": "review-menu-en.png",
+        "alt": "Review template in the slash menu. The menu shows the review plan template and the composer shows /review-plan.",
+        "steps": [
+          "Type /review-plan and keep the slash menu open.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The menu shows the review plan template and the composer shows /review-plan."
+      }
+    ]
+  }
+}

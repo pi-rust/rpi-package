@@ -1,0 +1,6 @@
+{
+  "name": "rpi-help",
+  "nameEn": "rpi Help",
+  "description": "rpi 生态帮助助手。离线查阅官方文档、技能、源码索引与工具目录，解答 rpi CLI、原生扩展、Agent Package、WorkrPi 和桌面插件的使用、开发与排障问题。",
+  "descriptionEn": "An rpi ecosystem help agent with offline documentation, skills, source references, and a tool catalog for the rpi CLI, native extensions, agent packages, WorkrPi, and desktop plugins."
+}

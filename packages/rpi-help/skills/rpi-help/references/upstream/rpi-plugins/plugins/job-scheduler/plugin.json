@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "id": "job-scheduler",
+  "version": "0.2.2",
+  "name": "定时任务",
+  "nameEn": "Job Scheduler",
+  "descriptionZh": "从 WorkrPi 的时钟图标打开项目调度面板。当前为界面预览，创建和运行任务需要本机节点提供调度能力。",
+  "descriptionEn": "Open the project scheduler from the WorkrPi clock icon. This is a panel preview. Creating and running jobs requires scheduler capabilities on the local node.",
+  "engines": { "work": ">=0.1.39, <0.2.0" },
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "jobs-sidebar",
+      "slot": "sidebar.rail.actions",
+      "icon": "clock",
+      "scope": "project",
+      "title": "定时任务",
+      "action": { "type": "openPanel", "target": "jobs-panel" }
+    },
+    {
+      "type": "ui",
+      "id": "jobs-panel",
+      "slot": "inspector.tabs",
+      "scope": "project",
+      "title": "定时任务",
+      "text": "此页面需要支持交互面板和 node.scheduler 能力的 WorkrPi，并连接本机项目。"
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在已接入 node.scheduler 能力的 WorkrPi 桌面中导入当前插件 TAR，确认六项面板能力授权。",
+      "打开名为 scheduler-demo 的本机 Git 项目，添加可公开的未跟踪文件 demo.txt。",
+      "打开时钟面板，确认刷新能加载任务列表、新建任务可用，再执行以下配方。英文版保留实拍界面，使用英文标题与标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "scheduler-tasks.png",
+        "alt": "从 WorkrPi 最左侧时钟图标打开定时任务，显示项目任务和暂停状态",
+        "steps": ["点击最左侧图标栏的时钟图标。", "在面板中新建至少两个任务并暂停其中一个。"],
+        "expect": "同一窗口可见最左侧时钟图标、任务列表和暂停任务。"
+      },
+      {
+        "file": "scheduler-create.png",
+        "alt": "在定时任务面板中填写任务名称、运行时间和任务指令",
+        "steps": ["点击「新建任务」。", "选择固定间隔并填写一个真实的演示任务。"],
+        "expect": "新建任务表单显示任务名称、触发方式和任务内容。"
+      },
+      {
+        "file": "scheduler-run.png",
+        "alt": "桌面定时任务面板显示真实试跑结果和标准输出",
+        "steps": ["新建一个执行 git status --short 的任务。", "打开任务详情，点击「立即运行」，等待完成后刷新详情。"],
+        "expect": "同一面板显示最近运行成功、退出码 0 和 git status 的真实输出。"
+      },
+      {
+        "file": "scheduler-tasks-en.png",
+        "alt": "The WorkrPi scheduler lists active and paused jobs from the clock rail entry",
+        "steps": ["Open the clock panel, create two demo jobs, and pause one.", "Lay out the real task list and rail entry with the English title and labels."],
+        "expect": "The capture shows the clock entry, task list, and a paused job."
+      },
+      {
+        "file": "scheduler-create-en.png",
+        "alt": "The desktop scheduler form is filled with a fixed-interval job",
+        "steps": ["Select New Job in the scheduler. Enter the title, fixed interval, and action for a demo job.", "Lay out the captured form with the English title and labels."],
+        "expect": "The capture shows the title, trigger type, interval, and action on the form."
+      },
+      {
+        "file": "scheduler-run-en.png",
+        "alt": "A successful desktop scheduler run shows exit code zero and Git status output",
+        "steps": ["Create a job that runs git status --short. Open job details, run it immediately, and refresh after completion.", "Lay out the captured run details with the English title and labels."],
+        "expect": "The desktop panel reports success, exit code 0, and the Git status output for demo.txt."
+      }
+    ]
+  }
+}

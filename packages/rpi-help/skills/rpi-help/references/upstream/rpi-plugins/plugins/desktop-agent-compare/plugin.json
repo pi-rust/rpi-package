@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-agent-compare",
+  "version": "0.2.0",
+  "name": "回复对比",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-agent-compare-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_compare.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_compare.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_compare.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_compare.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_compare.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_compare.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "回复对比",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "回复对比",
+      "text": "通过当前模型并行跑两个独立版本，在 WorkrPi 显示两份实际回复。\n\n选择输入区「回复对比」，编辑共同任务和两版作答要求，确认后发送。此操作会调用当前模型两次。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "回复对比",
+      "action": {
+        "type": "insertDraft",
+        "text": "请使用 work_compare_replies 运行一次真实的 A/B 对比。先确认共同任务和两个作答要求，再返回两份实际回复。"
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-agent-compare-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "compare-results.png",
+        "alt": "两路实际回复。 工具结果完整显示版本 A 的一句话定义和版本 B 的分支示例。",
+        "steps": [
+          "输入共同任务「解释 Git 分支」，为 A 版填写「一句话说明」，B 版填写「给一个例子」。",
+          "等待两路调用完成，展开工具调用组和 work_compare_replies。"
+        ],
+        "expect": "工具结果完整显示版本 A 的一句话定义和版本 B 的分支示例。"
+      },
+      {
+        "file": "compare-inputs.png",
+        "alt": "独立运行的输入参数。 工具参数分别显示 task、variantA、variantB 及其实际值。",
+        "steps": [
+          "对同一个 Git 分支问题给出两种作答要求。",
+          "展开 work_compare_replies，查看调用参数。"
+        ],
+        "expect": "工具参数分别显示 task、variantA、variantB 及其实际值。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "回复对比草稿。 草稿显示使用 work_compare_replies 的操作说明。",
+        "steps": [
+          "从输入区选择「回复对比」，保留草稿。"
+        ],
+        "expect": "草稿显示使用 work_compare_replies 的操作说明。"
+      },
+      {
+        "file": "compare-results-en.png",
+        "alt": "Both completed responses. Both complete versioned replies are visible.",
+        "steps": [
+          "Ask the tool to explain Git branches using one sentence for A and an example for B. Expand work_compare_replies after both runs finish.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "Both complete versioned replies are visible."
+      },
+      {
+        "file": "compare-inputs-en.png",
+        "alt": "Inputs for the two runs. The tool shows task, variantA, and variantB separately.",
+        "steps": [
+          "Expand work_compare_replies for the Git branch comparison and inspect the arguments.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The tool shows task, variantA, and variantB separately."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Comparison draft. The draft describes the work_compare_replies operation.",
+        "steps": [
+          "Select Compare Replies in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The draft describes the work_compare_replies operation."
+      }
+    ]
+  }
+}

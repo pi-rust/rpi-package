@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-notes",
+  "version": "0.2.0",
+  "name": "会话便签",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-notes-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_notes.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_notes.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_notes.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_notes.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_notes.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_notes.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "会话便签",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "会话便签",
+      "text": "读取当前会话分支，把最近的真实文字消息保存为项目 Markdown 便签。\n\n选择输入区「会话便签」填入原生斜杠命令。确认草稿后发送。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "会话便签",
+      "action": {
+        "type": "insertDraft",
+        "text": "/work-note week-note 4"
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-notes-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "export-note.png",
+        "alt": "消息导出结果。 返回已保存两条实际消息及 week-note.md 的项目内路径。",
+        "steps": [
+          "完成一轮包含用户问题和助手回复的发行演示。",
+          "发送 /work-note week-note 4。"
+        ],
+        "expect": "返回已保存两条实际消息及 week-note.md 的项目内路径。"
+      },
+      {
+        "file": "export-latest.png",
+        "alt": "单条消息导出结果。 返回已保存一条消息及 latest-reply.md 的路径。",
+        "steps": [
+          "在至少有一轮交流的会话中发送 /work-note latest-reply 1。"
+        ],
+        "expect": "返回已保存一条消息及 latest-reply.md 的路径。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "输入区便签草稿。 输入框显示 /work-note week-note 4。",
+        "steps": [
+          "从输入区选择「会话便签」，保留草稿。"
+        ],
+        "expect": "输入框显示 /work-note week-note 4。"
+      },
+      {
+        "file": "export-note-en.png",
+        "alt": "Conversation export result. The result confirms two saved messages and the project-relative path to week-note.md.",
+        "steps": [
+          "Complete an exchange, then send /work-note week-note 4.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result confirms two saved messages and the project-relative path to week-note.md."
+      },
+      {
+        "file": "export-latest-en.png",
+        "alt": "Single-message export result. The result confirms one saved message and the path to latest-reply.md.",
+        "steps": [
+          "After at least one exchange, send /work-note latest-reply 1.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result confirms one saved message and the path to latest-reply.md."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Note export draft. The composer shows /work-note week-note 4.",
+        "steps": [
+          "Select Session Notes in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer shows /work-note week-note 4."
+      }
+    ]
+  }
+}

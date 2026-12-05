@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-pomodoro",
+  "version": "0.2.0",
+  "name": "番茄钟",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-pomodoro-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_pomodoro.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_pomodoro.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_pomodoro.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_pomodoro.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_pomodoro.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_pomodoro.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "番茄钟",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "番茄钟",
+      "text": "在项目内保存计时期限和完成轮次，可在重新打开会话后继续。\n\n选择输入区「番茄钟」填入原生斜杠命令。确认草稿后发送。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "番茄钟",
+      "action": {
+        "type": "insertDraft",
+        "text": "/work-focus status"
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-pomodoro-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "focus.png",
+        "alt": "专注计时结果。 返回专注阶段及 25 分钟计时状态。",
+        "steps": [
+          "在空白演示项目中发送 /work-focus start 25。"
+        ],
+        "expect": "返回专注阶段及 25 分钟计时状态。"
+      },
+      {
+        "file": "pause.png",
+        "alt": "暂停计时结果。 返回暂停状态、专注阶段和剩余时间。",
+        "steps": [
+          "先开始专注计时，再发送 /work-focus pause。"
+        ],
+        "expect": "返回暂停状态、专注阶段和剩余时间。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "输入区草稿。 输入框显示 /work-focus status。",
+        "steps": [
+          "从输入区选择「番茄钟」，保留草稿。"
+        ],
+        "expect": "输入框显示 /work-focus status。"
+      },
+      {
+        "file": "focus-en.png",
+        "alt": "Focus timer result. The timer shows the focus phase and a 25-minute duration.",
+        "steps": [
+          "Send /work-focus start 25 in a new demo project.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The timer shows the focus phase and a 25-minute duration."
+      },
+      {
+        "file": "pause-en.png",
+        "alt": "Paused timer result. The result shows the paused focus phase and remaining time.",
+        "steps": [
+          "Start a focus timer, then send /work-focus pause.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result shows the paused focus phase and remaining time."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Composer draft. The composer shows /work-focus status.",
+        "steps": [
+          "Select Pomodoro Timer in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer shows /work-focus status."
+      }
+    ]
+  }
+}

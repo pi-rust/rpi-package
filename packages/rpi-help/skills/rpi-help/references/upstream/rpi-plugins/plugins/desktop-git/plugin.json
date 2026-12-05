@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-git",
+  "version": "0.1.0",
+  "name": "Git 状态",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-git-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_git.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_git.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_git.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_git.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_git.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_git.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "Git 状态",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "Git 状态",
+      "text": "从当前项目 Git 仓库读取分支、改动统计及最近提交。\n\n选择输入区「Git 状态」填入原生斜杠命令。确认草稿后发送。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "Git 状态",
+      "action": {
+        "type": "insertDraft",
+        "text": "/work-git status"
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-git-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "worktree.png",
+        "alt": "当前分支与工作区。 返回 main 分支和未跟踪的文件。",
+        "steps": [
+          "在演示仓库保留未跟踪的 CHANGELOG.md。",
+          "发送 /work-git status。"
+        ],
+        "expect": "返回 main 分支和未跟踪的文件。"
+      },
+      {
+        "file": "history.png",
+        "alt": "Git 提交摘要。 显示提交哈希和对应说明。",
+        "steps": [
+          "在项目中提交 README.md，提交说明为 Add public release guide。",
+          "发送 /work-git log。"
+        ],
+        "expect": "显示提交哈希和对应说明。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "输入区草稿。 输入框显示 /work-git status。",
+        "steps": [
+          "从输入区选择「Git 状态」，保留草稿。"
+        ],
+        "expect": "输入框显示 /work-git status。"
+      },
+      {
+        "file": "worktree-en.png",
+        "alt": "Branch and working tree. The result shows main and the actual untracked files.",
+        "steps": [
+          "Leave CHANGELOG.md untracked on the demo repository's main branch. Send /work-git status.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result shows main and the actual untracked files."
+      },
+      {
+        "file": "history-en.png",
+        "alt": "Git commit summary. The commit hash and message are visible.",
+        "steps": [
+          "Commit README.md with the message Add public release guide. Send /work-git log.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The commit hash and message are visible."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Composer draft. The composer shows /work-git status.",
+        "steps": [
+          "Select Git Status in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer shows /work-git status."
+      }
+    ]
+  }
+}

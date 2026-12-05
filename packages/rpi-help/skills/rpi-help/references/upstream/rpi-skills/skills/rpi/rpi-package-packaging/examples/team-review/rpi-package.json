@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "team-review",
+  "version": "0.1.0",
+  "agent": {
+    "instructions": ["instructions/system.md"],
+    "tools": ["read"]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "id": "desktop-cost-meter",
+  "version": "0.2.0",
+  "name": "会话成本",
+  "engines": {
+    "work": ">=0.1.37, <0.2.0"
+  },
+  "resources": [
+    {
+      "kind": "extension",
+      "name": "desktop-cost-meter-native",
+      "version": "0.1.0",
+      "source": {
+        "type": "prebuilt",
+        "targets": {
+          "macos-aarch64": "resources/native/macos-aarch64/libdesktop_cost_meter.dylib",
+          "macos-x86_64": "resources/native/macos-x86_64/libdesktop_cost_meter.dylib",
+          "linux-aarch64": "resources/native/linux-aarch64/libdesktop_cost_meter.so",
+          "linux-x86_64": "resources/native/linux-x86_64/libdesktop_cost_meter.so",
+          "windows-aarch64": "resources/native/windows-aarch64/desktop_cost_meter.dll",
+          "windows-x86_64": "resources/native/windows-x86_64/desktop_cost_meter.dll"
+        }
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "type": "ui",
+      "id": "entry",
+      "scope": "session",
+      "slot": "sidebar.entries",
+      "title": "会话成本",
+      "action": {
+        "type": "openPanel",
+        "target": "native-panel"
+      }
+    },
+    {
+      "type": "ui",
+      "id": "native-panel",
+      "scope": "session",
+      "slot": "inspector.tabs",
+      "title": "会话成本",
+      "text": "用原生会话中的 Token 和已有费用记录统计当前分支用量。\n\n选择输入区「会话成本」填入原生斜杠命令。确认草稿后发送。"
+    },
+    {
+      "type": "ui",
+      "id": "run",
+      "scope": "session",
+      "slot": "composer.actions",
+      "title": "会话成本",
+      "action": {
+        "type": "insertDraft",
+        "text": "/work-cost status"
+      }
+    }
+  ],
+  "screenshotCapture": {
+    "setup": [
+      "在隔离的 WorkrPi 0.1.39 或更新兼容版中导入当前插件 TAR，打开仅含公开数据的本机项目「发行演示」。",
+      "在项目会话资源中启用 desktop-cost-meter-native，创建新会话「桌面插件实测」。",
+      "有会话步骤时，使用可公开的演示模型和数据。英文版保留实拍界面，使用英文标题和标注。"
+    ],
+    "screenshots": [
+      {
+        "file": "cost-breakdown.png",
+        "alt": "两轮调用的用量与费用。 结果显示两次请求、输入、输出和已记录的 USD 费用。",
+        "steps": [
+          "用回传用量和费用记录的演示模型完成两轮对话。",
+          "发送 /work-cost status。"
+        ],
+        "expect": "结果显示两次请求、输入、输出和已记录的 USD 费用。"
+      },
+      {
+        "file": "single-call.png",
+        "alt": "一次调用的用量与费用。 结果显示一次实际调用及对应的用量和费用。",
+        "steps": [
+          "在新会话中使用演示模型完成一轮对话。",
+          "发送 /work-cost status。"
+        ],
+        "expect": "结果显示一次实际调用及对应的用量和费用。"
+      },
+      {
+        "file": "draft.png",
+        "alt": "成本查询草稿。 输入框显示 /work-cost status。",
+        "steps": [
+          "从输入区选择「会话成本」，保留草稿。"
+        ],
+        "expect": "输入框显示 /work-cost status。"
+      },
+      {
+        "file": "cost-breakdown-en.png",
+        "alt": "Usage and cost after two calls. The result shows two calls, input and output counts, and recorded cost in USD.",
+        "steps": [
+          "Complete two model exchanges with usage and cost tracking, then send /work-cost status.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result shows two calls, input and output counts, and recorded cost in USD."
+      },
+      {
+        "file": "single-call-en.png",
+        "alt": "Usage and cost after one call. The result shows one call and its recorded usage and cost.",
+        "steps": [
+          "In a fresh session, complete one model exchange, then send /work-cost status.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The result shows one call and its recorded usage and cost."
+      },
+      {
+        "file": "draft-en.png",
+        "alt": "Cost check draft. The composer shows /work-cost status.",
+        "steps": [
+          "Select Session Cost in the composer and leave the draft unsent.",
+          "Lay out the captured WorkrPi area with the English title and labels."
+        ],
+        "expect": "The composer shows /work-cost status."
+      }
+    ]
+  }
+}
