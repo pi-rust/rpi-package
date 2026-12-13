@@ -7,6 +7,16 @@ on:
         description: Package directory name
         required: true
         default: blogs
+      mirror_tag:
+        description: Existing release tag to mirror from main without rebuilding (ignores package)
+        type: string
+        required: false
+  pull_request:
+    paths:
+      - .github/workflows/package.yml
+      - scripts/build_package.py
+      - scripts/mirror_package.py
+      - scripts/test_mirror_package.py
   push:
     tags:
       - '*-v[0-9]*'
@@ -15,7 +25,25 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Check mirror-only dispatch
+        if: github.event_name == 'workflow_dispatch' && inputs.mirror_tag != '' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Select main when mirroring an existing release."
+          exit 1
+
   build:
+    needs: test
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mirror_tag == '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,3 +83,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG"
+
+  mirror:
+    needs: [test, release]
+    if: >-
+      !cancelled() && needs.test.result == 'success' &&
+      (needs.release.result == 'success' ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mirror_tag != ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: package-cdn-${{ inputs.mirror_tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Mirror published assets and verify public CDN
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.mirror_tag || github.ref_name }}
+          RPI_RUSTFS_ENDPOINT: ${{ secrets.RPI_RUSTFS_ENDPOINT }}
+          RPI_RUSTFS_BUCKET: ${{ secrets.RPI_RUSTFS_BUCKET }}
+          RPI_RUSTFS_ACCESS_KEY: ${{ secrets.RPI_RUSTFS_ACCESS_KEY }}
+          RPI_RUSTFS_SECRET_KEY: ${{ secrets.RPI_RUSTFS_SECRET_KEY }}
+          RPI_CDN_BASE_URL: ${{ secrets.RPI_CDN_BASE_URL || vars.RPI_CDN_BASE_URL }}
+        run: python scripts/mirror_package.py "$TAG"

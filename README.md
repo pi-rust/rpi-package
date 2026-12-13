@@ -2,6 +2,14 @@
 
 每个 `packages/<name>/` 是一个独立发布的 Agent。启动时，当前目录是工作区。宿主从已安装的包读取 extensions、Skills 和常驻指令，会话按包名、版本和工作目录保存。
 
+## 发行与国内镜像
+
+推送 `<name>-v<version>` 标签后，**Build agent package** 先发布 GitHub Release，再把已发布的 ZIP 和 `release.json` 同步到 `https://assets.bigfisharc.cn/rpi-package/releases/<tag>/`。每个文件都要符合 GitHub 的 SHA-256 和长度，所有 ZIP 通过公网回读校验后才会发布清单。同一版本下已有文件只能复用，内容不一致时任务会失败。
+
+补发历史版本或重试镜像时，在 Actions 里选 **Build agent package → Run workflow**，分支选 `main`，填写 `mirror_tag`（例如 `rpi-devflow-v0.1.0`）。此时忽略 `package`，不会重新构建、打标签或改写 GitHub Release。留空 `mirror_tag` 可按原流程只构建指定包。
+
+镜像使用仓库 Secrets `RPI_RUSTFS_ENDPOINT`、`RPI_RUSTFS_BUCKET`、`RPI_RUSTFS_ACCESS_KEY`、`RPI_RUSTFS_SECRET_KEY`。公网校验地址可通过 Secret 或仓库变量 `RPI_CDN_BASE_URL` 配置。
+
 ## 官网收录
 
 给公开仓库加 `rpi-package` topic。默认分支的 `packages/<name>/rpi-package.catalog.json`
